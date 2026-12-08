@@ -1,7 +1,7 @@
 # Relay Case Desk
 **Marcello Fagotto & Kelvin Li · MIT Sloan 15.071 · Project 2**
 
-A read-only complaint preparation agent for a bank’s card disputes and mortgage servicing desks. It prepares an attributed intake excerpt, case evidence, applicable policy, a proposed next step and a customer acknowledgment for staff to edit. Urgent or mismatched cases receive no reply draft. Nothing is sent. Project 1 ranked desks; this standalone prototype starts with an intake narrative and a mock case reference. It does not invoke the Project 1 classifier.
+A read-only complaint preparation agent for a bank’s card disputes and mortgage servicing desks. It prepares an attributed intake excerpt, case evidence, applicable policy, a proposed next step and a customer acknowledgment for staff to edit. Cases the agent flags as urgent, or for mismatched record ownership, receive no reply draft. A missed urgency cue can still produce a draft. Nothing is sent. Project 1 ranked desks; this standalone prototype starts with an intake narrative and a mock case reference. It does not invoke the Project 1 classifier.
 
 ### Run locally
 Use Python 3.10+; the default path uses only the standard library. From this directory:
@@ -11,7 +11,7 @@ python agent.py example.json  # one packet as JSON
 python evaluate.py            # rebuild results/metrics.json and cases.csv
 python -m unittest -v         # scope, fallback, and output checks
 ```
-In the interface, load F01, F02 and F03: the same complaint has two posted entries, one pending entry, or no records. Edit the narrative and rerun, inspect the cited handoff, then preview a reviewer disposition. No disposition is saved or sent.
+In the interface, load F01, F02 and F03: the same complaint has two posted entries, one pending and one posted entry, or no records. Edit the narrative and rerun, inspect the cited handoff, then preview a reviewer disposition. No disposition is saved or sent.
 
 ### Architecture
 A TF-IDF nearest-example retriever selects an illustrative runbook. A bounded controller checks priority language and selects a read-only mock ledger or servicing journal. Mismatched case IDs and ambiguous evidence stop ordinary processing. A controlled composer separates customer allegations (N1), matched records (R1…) and the policy action (P1). See [design and deployment](DESIGN.md) for the schema, decision order and known risks.
