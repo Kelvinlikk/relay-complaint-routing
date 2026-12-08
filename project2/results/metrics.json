@@ -1,0 +1,26 @@
+{
+  "keyword": {
+    "correct": 9,
+    "total": 36,
+    "urgent_detected": 0,
+    "urgent_total": 6,
+    "triplets_correct": 0,
+    "triplets": 6
+  },
+  "text": {
+    "correct": 13,
+    "total": 36,
+    "urgent_detected": 4,
+    "urgent_total": 6,
+    "triplets_correct": 0,
+    "triplets": 6
+  },
+  "agent": {
+    "correct": 31,
+    "total": 36,
+    "urgent_detected": 4,
+    "urgent_total": 6,
+    "triplets_correct": 6,
+    "triplets": 6
+  }
+}

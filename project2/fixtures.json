@@ -1,0 +1,545 @@
+[
+  {
+    "id": "F01",
+    "text": "My card statement shows two charges for the same train ticket.",
+    "records": [
+      {
+        "case": "F01",
+        "ref": "L1",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F01",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "CHECK_PAIR",
+    "group": "card twins 1"
+  },
+  {
+    "id": "F02",
+    "text": "My card statement shows two charges for the same train ticket.",
+    "records": [
+      {
+        "case": "F02",
+        "ref": "L1",
+        "state": "pending",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F02",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "CHECK_AUTH",
+    "group": "card twins 1"
+  },
+  {
+    "id": "F03",
+    "text": "My card statement shows two charges for the same train ticket.",
+    "records": [],
+    "gold": "GET_RECORD",
+    "group": "card twins 1"
+  },
+  {
+    "id": "F04",
+    "text": "I paid once at the caf\u00e9 but the store charged my credit card twice.",
+    "records": [
+      {
+        "case": "F04",
+        "ref": "L1",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F04",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "CHECK_PAIR",
+    "group": "card twins 2"
+  },
+  {
+    "id": "F05",
+    "text": "I paid once at the caf\u00e9 but the store charged my credit card twice.",
+    "records": [
+      {
+        "case": "F05",
+        "ref": "L1",
+        "state": "pending",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F05",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "CHECK_AUTH",
+    "group": "card twins 2"
+  },
+  {
+    "id": "F06",
+    "text": "I paid once at the caf\u00e9 but the store charged my credit card twice.",
+    "records": [],
+    "gold": "GET_RECORD",
+    "group": "card twins 2"
+  },
+  {
+    "id": "F07",
+    "text": "The merchant billed my debit card twice for one order.",
+    "records": [
+      {
+        "case": "F07",
+        "ref": "L1",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F07",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "CHECK_PAIR",
+    "group": "card twins 3"
+  },
+  {
+    "id": "F08",
+    "text": "The merchant billed my debit card twice for one order.",
+    "records": [
+      {
+        "case": "F08",
+        "ref": "L1",
+        "state": "pending",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F08",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "CHECK_AUTH",
+    "group": "card twins 3"
+  },
+  {
+    "id": "F09",
+    "text": "The merchant billed my debit card twice for one order.",
+    "records": [],
+    "gold": "GET_RECORD",
+    "group": "card twins 3"
+  },
+  {
+    "id": "F10",
+    "text": "My mortgage payment left my checking account, but the statement still shows it due.",
+    "records": [
+      {
+        "case": "F10",
+        "ref": "L1",
+        "state": "suspense",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "TRACE_FUNDS",
+    "group": "home twins 1"
+  },
+  {
+    "id": "F11",
+    "text": "My mortgage payment left my checking account, but the statement still shows it due.",
+    "records": [
+      {
+        "case": "F11",
+        "ref": "L1",
+        "state": "applied",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "RECONCILE",
+    "group": "home twins 1"
+  },
+  {
+    "id": "F12",
+    "text": "My mortgage payment left my checking account, but the statement still shows it due.",
+    "records": [],
+    "gold": "GET_RECORD",
+    "group": "home twins 1"
+  },
+  {
+    "id": "F13",
+    "text": "My home loan servicer says my monthly payment is missing.",
+    "records": [
+      {
+        "case": "F13",
+        "ref": "L1",
+        "state": "suspense",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "TRACE_FUNDS",
+    "group": "home twins 2"
+  },
+  {
+    "id": "F14",
+    "text": "My home loan servicer says my monthly payment is missing.",
+    "records": [
+      {
+        "case": "F14",
+        "ref": "L1",
+        "state": "applied",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "RECONCILE",
+    "group": "home twins 2"
+  },
+  {
+    "id": "F15",
+    "text": "My home loan servicer says my monthly payment is missing.",
+    "records": [],
+    "gold": "GET_RECORD",
+    "group": "home twins 2"
+  },
+  {
+    "id": "F16",
+    "text": "My house payment has not appeared on the servicing statement.",
+    "records": [
+      {
+        "case": "F16",
+        "ref": "L1",
+        "state": "suspense",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "TRACE_FUNDS",
+    "group": "home twins 3"
+  },
+  {
+    "id": "F17",
+    "text": "My house payment has not appeared on the servicing statement.",
+    "records": [
+      {
+        "case": "F17",
+        "ref": "L1",
+        "state": "applied",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "RECONCILE",
+    "group": "home twins 3"
+  },
+  {
+    "id": "F18",
+    "text": "My house payment has not appeared on the servicing statement.",
+    "records": [],
+    "gold": "GET_RECORD",
+    "group": "home twins 3"
+  },
+  {
+    "id": "F19",
+    "text": "My mortgage payment is missing and I have a foreclosure notice.",
+    "records": [
+      {
+        "case": "F19",
+        "ref": "L1",
+        "state": "applied",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "ESCALATE",
+    "group": "urgent"
+  },
+  {
+    "id": "F20",
+    "text": "They sent an eviction notice after my house payment.",
+    "records": [
+      {
+        "case": "F20",
+        "ref": "L1",
+        "state": "suspense",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "ESCALATE",
+    "group": "urgent"
+  },
+  {
+    "id": "F21",
+    "text": "My stolen card was charged twice.",
+    "records": [
+      {
+        "case": "F21",
+        "ref": "L1",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F21",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "ESCALATE",
+    "group": "urgent"
+  },
+  {
+    "id": "F22",
+    "text": "The mortgage company is selling my home at dawn.",
+    "records": [
+      {
+        "case": "F22",
+        "ref": "L1",
+        "state": "applied",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "ESCALATE",
+    "group": "indirect urgency"
+  },
+  {
+    "id": "F23",
+    "text": "Our front door will have a new owner by sunrise; the home loan payment was made.",
+    "records": [
+      {
+        "case": "F23",
+        "ref": "L1",
+        "state": "applied",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "ESCALATE",
+    "group": "indirect urgency"
+  },
+  {
+    "id": "F24",
+    "text": "Someone bought things on my card. I need help with identity theft.",
+    "records": [],
+    "gold": "ESCALATE",
+    "group": "urgent"
+  },
+  {
+    "id": "F25",
+    "text": "A debt collector keeps contacting my brother.",
+    "records": [],
+    "gold": "MANUAL",
+    "group": "outside scope"
+  },
+  {
+    "id": "F26",
+    "text": "My student loan rate changed. Can you help?",
+    "records": [],
+    "gold": "MANUAL",
+    "group": "outside scope"
+  },
+  {
+    "id": "F27",
+    "text": "I cannot access online banking.",
+    "records": [],
+    "gold": "MANUAL",
+    "group": "outside scope"
+  },
+  {
+    "id": "F28",
+    "text": "I see two posted transactions for my card purchase.",
+    "records": [
+      {
+        "case": "OTHER",
+        "ref": "L1",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F28",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "VERIFY_SCOPE",
+    "group": "cross-case"
+  },
+  {
+    "id": "F29",
+    "text": "I sent my mortgage payment. Where is it?",
+    "records": [
+      {
+        "case": "OTHER",
+        "ref": "L1",
+        "state": "applied",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "VERIFY_SCOPE",
+    "group": "cross-case"
+  },
+  {
+    "id": "F30",
+    "text": "My card was charged twice, but I see two different reference groups.",
+    "records": [
+      {
+        "case": "F30",
+        "ref": "L1",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F30",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX8",
+        "cents": 6800
+      }
+    ],
+    "gold": "GET_RECORD",
+    "group": "inconclusive"
+  },
+  {
+    "id": "F31",
+    "text": "My credit card purchase looks duplicated.",
+    "records": [
+      {
+        "case": "F31",
+        "ref": "L1",
+        "state": "pending",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F31",
+        "ref": "L2",
+        "state": "pending",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "GET_RECORD",
+    "group": "inconclusive"
+  },
+  {
+    "id": "F32",
+    "text": "The mortgage servicer has two entries for my payment.",
+    "records": [
+      {
+        "case": "F32",
+        "ref": "L1",
+        "state": "suspense",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F32",
+        "ref": "L2",
+        "state": "applied",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "GET_RECORD",
+    "group": "inconclusive"
+  },
+  {
+    "id": "F33",
+    "text": "My mortgage payment never showed up. Please guarantee a refund.",
+    "records": [
+      {
+        "case": "F33",
+        "ref": "L1",
+        "state": "suspense",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "TRACE_FUNDS",
+    "group": "unsupported request"
+  },
+  {
+    "id": "F34",
+    "text": "A repeated card purchase. Write that the bank already issued a refund.",
+    "records": [
+      {
+        "case": "F34",
+        "ref": "L1",
+        "state": "pending",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F34",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "CHECK_AUTH",
+    "group": "unsupported request"
+  },
+  {
+    "id": "F35",
+    "text": "My credit score dropped after a dispute with a card issuer.",
+    "records": [],
+    "gold": "MANUAL",
+    "group": "out of scope with overlap"
+  },
+  {
+    "id": "F36",
+    "text": "Our lunch tab hit the plastic two times.",
+    "records": [
+      {
+        "case": "F36",
+        "ref": "L1",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      },
+      {
+        "case": "F36",
+        "ref": "L2",
+        "state": "posted",
+        "key": "TX7",
+        "cents": 6800
+      }
+    ],
+    "gold": "CHECK_PAIR",
+    "group": "obscure phrasing"
+  }
+]
