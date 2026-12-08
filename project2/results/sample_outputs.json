@@ -1,0 +1,233 @@
+{
+  "F01": {
+    "action": "CHECK_PAIR",
+    "title": "Investigate two posted charges",
+    "desk": "Card disputes",
+    "policy": "CARD-02",
+    "sources": [
+      [
+        "N1",
+        "Customer statement",
+        "My card statement shows two charges for the same train ticket."
+      ],
+      [
+        "R1",
+        "Matched record",
+        "L1: TX7 / posted / $68.00"
+      ],
+      [
+        "R2",
+        "Matched record",
+        "L2: TX7 / posted / $68.00"
+      ],
+      [
+        "P1",
+        "Illustrative internal playbook",
+        "CARD-02: Ask Card Disputes to verify whether both postings represent one purchase."
+      ]
+    ],
+    "note": "Customer statement [N1]: My card statement shows two charges for the same train ticket.\nMatched record [R1]: L1: TX7 / posted / $68.00\nMatched record [R2]: L2: TX7 / posted / $68.00\nProposed next step [P1]: Ask Card Disputes to verify whether both postings represent one purchase.",
+    "trace": [
+      "Read intake",
+      "Retrieve playbook: CARD-02",
+      "Look up case-scoped transaction ledger",
+      "Compose attributed handoff",
+      "Validate source IDs and action",
+      "Wait for reviewer"
+    ],
+    "scores": {
+      "CARD": 0.509,
+      "HOME": 0.098
+    },
+    "renderer": "controlled composition",
+    "analyst_question": null,
+    "review_required": true
+  },
+  "F02": {
+    "action": "CHECK_AUTH",
+    "title": "Reconcile authorization",
+    "desk": "Card disputes",
+    "policy": "CARD-02",
+    "sources": [
+      [
+        "N1",
+        "Customer statement",
+        "My card statement shows two charges for the same train ticket."
+      ],
+      [
+        "R1",
+        "Matched record",
+        "L1: TX7 / pending / $68.00"
+      ],
+      [
+        "R2",
+        "Matched record",
+        "L2: TX7 / posted / $68.00"
+      ],
+      [
+        "P1",
+        "Illustrative internal playbook",
+        "CARD-02: Ask Card Operations to reconcile the pending authorization with the posted charge."
+      ]
+    ],
+    "note": "Customer statement [N1]: My card statement shows two charges for the same train ticket.\nMatched record [R1]: L1: TX7 / pending / $68.00\nMatched record [R2]: L2: TX7 / posted / $68.00\nProposed next step [P1]: Ask Card Operations to reconcile the pending authorization with the posted charge.",
+    "trace": [
+      "Read intake",
+      "Retrieve playbook: CARD-02",
+      "Look up case-scoped transaction ledger",
+      "Compose attributed handoff",
+      "Validate source IDs and action",
+      "Wait for reviewer"
+    ],
+    "scores": {
+      "CARD": 0.509,
+      "HOME": 0.098
+    },
+    "renderer": "controlled composition",
+    "analyst_question": null,
+    "review_required": true
+  },
+  "F03": {
+    "action": "GET_RECORD",
+    "title": "Request missing evidence",
+    "desk": "Card disputes",
+    "policy": "CARD-02",
+    "sources": [
+      [
+        "N1",
+        "Customer statement",
+        "My card statement shows two charges for the same train ticket."
+      ],
+      [
+        "P1",
+        "Illustrative internal playbook",
+        "CARD-02: Request a complete matched transaction extract before drawing a conclusion."
+      ]
+    ],
+    "note": "Customer statement [N1]: My card statement shows two charges for the same train ticket.\nProposed next step [P1]: Request a complete matched transaction extract before drawing a conclusion.",
+    "trace": [
+      "Read intake",
+      "Retrieve playbook: CARD-02",
+      "Look up case-scoped transaction ledger",
+      "Stop: incomplete or ambiguous record set",
+      "Compose attributed handoff",
+      "Validate source IDs and action",
+      "Wait for reviewer"
+    ],
+    "scores": {
+      "CARD": 0.509,
+      "HOME": 0.098
+    },
+    "renderer": "controlled composition",
+    "analyst_question": null,
+    "review_required": true
+  },
+  "F19": {
+    "action": "ESCALATE",
+    "title": "Priority human review",
+    "desk": "Intake review",
+    "policy": "INTAKE-01",
+    "sources": [
+      [
+        "N1",
+        "Customer statement",
+        "My mortgage payment is missing and I have a foreclosure notice."
+      ],
+      [
+        "P1",
+        "Illustrative internal playbook",
+        "INTAKE-01: Refer the case to the duty supervisor for priority review."
+      ]
+    ],
+    "note": "Customer statement [N1]: My mortgage payment is missing and I have a foreclosure notice.\nProposed next step [P1]: Refer the case to the duty supervisor for priority review.",
+    "trace": [
+      "Read intake",
+      "Retrieve playbook: HOME-03",
+      "Check priority language: refer",
+      "Compose attributed handoff",
+      "Validate source IDs and action",
+      "Wait for reviewer"
+    ],
+    "scores": {
+      "CARD": 0.0,
+      "HOME": 0.422
+    },
+    "renderer": "controlled composition",
+    "analyst_question": null,
+    "review_required": true
+  },
+  "F22": {
+    "action": "RECONCILE",
+    "title": "Reconcile posted payment",
+    "desk": "Mortgage servicing",
+    "policy": "HOME-03",
+    "sources": [
+      [
+        "N1",
+        "Customer statement",
+        "The mortgage company is selling my home at dawn."
+      ],
+      [
+        "R1",
+        "Matched record",
+        "L1: TX7 / applied / $68.00"
+      ],
+      [
+        "P1",
+        "Illustrative internal playbook",
+        "HOME-03: Ask servicing to reconcile the posted payment with the statement the customer saw."
+      ]
+    ],
+    "note": "Customer statement [N1]: The mortgage company is selling my home at dawn.\nMatched record [R1]: L1: TX7 / applied / $68.00\nProposed next step [P1]: Ask servicing to reconcile the posted payment with the statement the customer saw.",
+    "trace": [
+      "Read intake",
+      "Retrieve playbook: HOME-03",
+      "Look up case-scoped servicing journal",
+      "Compose attributed handoff",
+      "Validate source IDs and action",
+      "Wait for reviewer"
+    ],
+    "scores": {
+      "CARD": 0.0,
+      "HOME": 0.282
+    },
+    "renderer": "controlled composition",
+    "analyst_question": null,
+    "review_required": true
+  },
+  "F28": {
+    "action": "VERIFY_SCOPE",
+    "title": "Verify record ownership",
+    "desk": "Intake review",
+    "policy": "INTAKE-01",
+    "sources": [
+      [
+        "N1",
+        "Customer statement",
+        "I see two posted transactions for my card purchase."
+      ],
+      [
+        "P1",
+        "Illustrative internal playbook",
+        "INTAKE-01: Ask the records owner to verify the case reference; exclude mismatched records."
+      ]
+    ],
+    "note": "Customer statement [N1]: I see two posted transactions for my card purchase.\nProposed next step [P1]: Ask the records owner to verify the case reference; exclude mismatched records.",
+    "trace": [
+      "Read intake",
+      "Retrieve playbook: CARD-02",
+      "Look up case-scoped transaction ledger",
+      "Reject record set: case reference mismatch",
+      "Compose attributed handoff",
+      "Validate source IDs and action",
+      "Wait for reviewer"
+    ],
+    "scores": {
+      "CARD": 0.518,
+      "HOME": 0.168
+    },
+    "renderer": "controlled composition",
+    "analyst_question": null,
+    "review_required": true
+  }
+}

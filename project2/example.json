@@ -1,0 +1,20 @@
+{
+  "id": "F02",
+  "text": "My card statement shows two charges for the same train ticket.",
+  "records": [
+    {
+      "case": "F02",
+      "ref": "L1",
+      "state": "pending",
+      "key": "TX7",
+      "cents": 6800
+    },
+    {
+      "case": "F02",
+      "ref": "L2",
+      "state": "posted",
+      "key": "TX7",
+      "cents": 6800
+    }
+  ]
+}

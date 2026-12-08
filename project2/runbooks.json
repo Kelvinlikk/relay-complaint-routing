@@ -1,0 +1,15 @@
+{
+  "CARD": {
+    "id": "CARD-02", "desk": "Card disputes",
+    "examples": ["card purchase appeared twice", "two charges for one purchase", "same merchant billed me twice", "duplicate card transaction on statement", "charged double on my credit card", "two entries for the same purchase", "debit card was charged twice", "pending and posted card charge", "I paid once but the store charged twice"],
+    "purpose": "Check two entries for one reported purchase; do not infer a refund is owed.",
+    "actions": {"CHECK_PAIR": "Ask Card Disputes to verify whether both postings represent one purchase.", "CHECK_AUTH": "Ask Card Operations to reconcile the pending authorization with the posted charge.", "GET_RECORD": "Request a complete matched transaction extract before drawing a conclusion."}
+  },
+  "HOME": {
+    "id": "HOME-03", "desk": "Mortgage servicing",
+    "examples": ["mortgage payment not applied", "home loan payment missing", "servicer put my payment in suspense", "monthly mortgage payment has not posted", "house payment is late despite my transfer", "servicing statement does not show my payment", "home loan payment misapplied", "where did my monthly house payment go"],
+    "purpose": "Reconcile the servicing journal before discussing the disposition of a payment.",
+    "actions": {"TRACE_FUNDS": "Ask servicing to trace the payment recorded in suspense.", "RECONCILE": "Ask servicing to reconcile the posted payment with the statement the customer saw.", "GET_RECORD": "Request the matched servicing journal before drawing a conclusion."}
+  },
+  "GENERAL":{"id":"INTAKE-01","desk":"Intake review","actions":{"ESCALATE":"Refer the case to the duty supervisor for priority review.","MANUAL":"Request manual intake review to confirm the issue and product.","VERIFY_SCOPE":"Ask the records owner to verify the case reference; exclude mismatched records.","GET_RECORD":"Request complete supporting records."}}
+}
