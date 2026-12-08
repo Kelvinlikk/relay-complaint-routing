@@ -1,7 +1,7 @@
 # Relay Case Desk
 **Marcello Fagotto & Kelvin Li · MIT Sloan 15.071 · Project 2**
 
-A read-only complaint preparation agent for a bank’s card disputes and mortgage servicing desks. It recommends what a reviewer should investigate, attaches the supporting records and policy, and stops for a human decision. Project 1 ranked desks; this standalone prototype starts with an intake narrative and a mock case reference. It does not invoke the Project 1 classifier.
+A read-only complaint preparation agent for a bank’s card disputes and mortgage servicing desks. It prepares an attributed intake excerpt, case evidence, applicable policy, a proposed next step and a customer acknowledgment for staff to edit. Urgent or mismatched cases receive no reply draft. Nothing is sent. Project 1 ranked desks; this standalone prototype starts with an intake narrative and a mock case reference. It does not invoke the Project 1 classifier.
 
 ### Run locally
 Use Python 3.10+; the default path uses only the standard library. From this directory:

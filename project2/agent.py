@@ -5,6 +5,14 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 BOOK=json.loads((ROOT/'runbooks.json').read_text())
 TITLE={'CHECK_PAIR':'Investigate two posted charges','CHECK_AUTH':'Reconcile authorization','TRACE_FUNDS':'Trace unapplied funds','RECONCILE':'Reconcile posted payment','GET_RECORD':'Request missing evidence','MANUAL':'Manual intake review','VERIFY_SCOPE':'Verify record ownership','ESCALATE':'Priority human review'}
+ACK={
+ 'CHECK_PAIR':'Thank you for flagging the two entries. Our card team can compare them. What date and merchant name appear on your receipt?',
+ 'CHECK_AUTH':'Thank you for flagging the entries. Our card team can check how the authorization relates to the posted purchase. Could you confirm the purchase date?',
+ 'TRACE_FUNDS':'Thank you for telling us about the payment. Our servicing team can trace how it was recorded. What payment date appears on your confirmation?',
+ 'RECONCILE':'Thank you for raising this. Our servicing team can compare the payment posting with your statement. Which statement period shows the discrepancy?',
+ 'GET_RECORD':'Thank you for reporting this. We need more information before drawing a conclusion. Could you confirm the date of the transaction or payment?',
+ 'MANUAL':'Thank you for contacting us. Could you clarify which product and transaction or payment you would like us to review?',
+ 'VERIFY_SCOPE':None, 'ESCALATE':None}
 def terms(s):
     w=re.findall(r'[a-z]+',s.lower()); return Counter(w+[a+' '+b for a,b in zip(w,w[1:])])
 # TF-IDF nearest-example retrieval. The vocabulary is entirely separate from evaluation cases.
@@ -76,7 +84,7 @@ def run(case, mode='agent', model=None):
             renderer='local LLM assisted'
         except (OSError,ValueError,KeyError,TypeError):
             note='\n'.join(facts+[f'Proposed next step [P1]: {action}']); renderer='controlled fallback (local model unavailable or invalid)'
-    return dict(action=code,title=TITLE[code],desk=book['desk'],policy=book['id'],sources=source,note=note,trace=trace,scores=scores,renderer=renderer,analyst_question=question,review_required=True)
+    return dict(summary='Customer reports: '+narrative[:230]+('…' if len(narrative)>230 else ''),priority_signal=('flagged' if code=='ESCALATE' else 'human triage required'),reply_draft=ACK[code],action=code,title=TITLE[code],desk=book['desk'],policy=book['id'],sources=source,note=note,trace=trace,scores=scores,renderer=renderer,analyst_question=question,review_required=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('case',type=Path);ap.add_argument('--model',help='Optional installed model name on loopback Ollama');a=ap.parse_args()
     print(json.dumps(run(json.loads(a.case.read_text()),model=a.model),indent=2))

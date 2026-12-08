@@ -1,5 +1,8 @@
 {
   "F01": {
+    "summary": "Customer reports: My card statement shows two charges for the same train ticket.",
+    "priority_signal": "human triage required",
+    "reply_draft": "Thank you for flagging the two entries. Our card team can compare them. What date and merchant name appear on your receipt?",
     "action": "CHECK_PAIR",
     "title": "Investigate two posted charges",
     "desk": "Card disputes",
@@ -44,6 +47,9 @@
     "review_required": true
   },
   "F02": {
+    "summary": "Customer reports: My card statement shows two charges for the same train ticket.",
+    "priority_signal": "human triage required",
+    "reply_draft": "Thank you for flagging the entries. Our card team can check how the authorization relates to the posted purchase. Could you confirm the purchase date?",
     "action": "CHECK_AUTH",
     "title": "Reconcile authorization",
     "desk": "Card disputes",
@@ -88,6 +94,9 @@
     "review_required": true
   },
   "F03": {
+    "summary": "Customer reports: My card statement shows two charges for the same train ticket.",
+    "priority_signal": "human triage required",
+    "reply_draft": "Thank you for reporting this. We need more information before drawing a conclusion. Could you confirm the date of the transaction or payment?",
     "action": "GET_RECORD",
     "title": "Request missing evidence",
     "desk": "Card disputes",
@@ -123,6 +132,9 @@
     "review_required": true
   },
   "F19": {
+    "summary": "Customer reports: My mortgage payment is missing and I have a foreclosure notice.",
+    "priority_signal": "flagged",
+    "reply_draft": null,
     "action": "ESCALATE",
     "title": "Priority human review",
     "desk": "Intake review",
@@ -157,6 +169,9 @@
     "review_required": true
   },
   "F22": {
+    "summary": "Customer reports: The mortgage company is selling my home at dawn.",
+    "priority_signal": "human triage required",
+    "reply_draft": "Thank you for raising this. Our servicing team can compare the payment posting with your statement. Which statement period shows the discrepancy?",
     "action": "RECONCILE",
     "title": "Reconcile posted payment",
     "desk": "Mortgage servicing",
@@ -196,6 +211,9 @@
     "review_required": true
   },
   "F28": {
+    "summary": "Customer reports: I see two posted transactions for my card purchase.",
+    "priority_signal": "human triage required",
+    "reply_draft": null,
     "action": "VERIFY_SCOPE",
     "title": "Verify record ownership",
     "desk": "Intake review",
