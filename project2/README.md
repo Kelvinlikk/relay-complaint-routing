@@ -1,26 +1,33 @@
-# Relay Case Desk
-**Marcello Fagotto & Kelvin Li · MIT Sloan 15.071 · Project 2**
+# Project 2 · Relay Case Desk
 
-A read-only complaint preparation agent for a bank’s card disputes and mortgage servicing desks. It prepares an attributed intake excerpt, case evidence, applicable policy, a proposed next step and a customer acknowledgment for staff to edit. Cases the agent flags as urgent, or for mismatched record ownership, receive no reply draft. A missed urgency cue can still produce a draft. Nothing is sent. Project 1 ranked desks; this standalone prototype starts with an intake narrative and a mock case reference. It does not invoke the Project 1 classifier.
+**Marcello Fagotto and Kelvin Li · MIT Sloan 15.071** · [Both projects](../README.md)
 
-[Both projects](../README.md) · [Project 1: complaint routing](../project1/README.md)
+A reviewer at a fictional bank receives a complaint and must decide what to check and how to acknowledge it. Relay retrieves an internal procedure and matched mock records; a language model reads the **entire complaint**, the evidence and the procedure. It writes an acknowledgment, asks for manual review, or flags urgency. The reviewer compares that result with the original fixed template. Nothing is sent to a customer.
 
-![Relay Case Desk with a fictional complaint on the left and cited records and an editable acknowledgment on the right](assets/reviewer-screen.png)
+### Try the prototype
 
-### Run locally
-Use Python 3.10+; the default path uses only the standard library. From this directory:
+From the repository root, with Python 3.10+ (no packages required):
+
 ```sh
-python app.py                 # open http://127.0.0.1:8765
-python agent.py example.json  # one packet as JSON
-python evaluate.py            # rebuild results/metrics.json and cases.csv
-python -m unittest -v         # scope, fallback, and output checks
+cd project2
+python app.py
 ```
-In the interface, load F01, F02 and F03: the same complaint has two posted entries, one pending and one posted entry, or no records. Edit the narrative and rerun, inspect the cited handoff, then preview a reviewer disposition. No disposition is saved or sent.
 
-### Architecture
-A TF-IDF nearest-example retriever selects an illustrative runbook. A bounded controller checks priority language and selects a read-only mock ledger or servicing journal. Mismatched case IDs and ambiguous evidence stop ordinary processing. A controlled composer separates customer allegations (N1), matched records (R1…) and the policy action (P1). See [design and deployment](DESIGN.md) for the schema, decision order and known risks.
+Open **http://127.0.0.1:8765**. Select **F02** and choose one of the following:
 
-Optional: with a model already installed on a local Ollama server, run `python agent.py example.json --model MODEL_NAME` or set `RELAY_MODEL` before starting the UI. The local LLM orders evidence and drafts a cited **unverified reviewer question**. It cannot set the disposition. The benchmark used the offline agent; model quality was not evaluated.
+- **View recorded ChatGPT example:** instant, no key. Five curated illustrations prepared in ChatGPT during development are labeled as replays. Editing the complaint invalidates a replay.
+- **Use my ChatGPT account instead:** copy the generated prompt into ChatGPT, paste its JSON response into Relay, and click **Import response**. This works on new wording without an API key. The app validates the case and citations; it cannot verify who produced pasted text.
+- **Generate with OpenAI API:** set `OPENAI_API_KEY` in the server environment **before** starting the app. Optionally set `RELAY_OPENAI_MODEL` (default: `gpt-4.1-mini`). Clicking the button sends the displayed fictional material to OpenAI and may incur API charges. Keys stay on the server. An API failure shows an error, never a substitute template.
 
-### Evidence and boundaries
-On 36 authored synthetic scenarios, exact next action: keyword default 9, text-only controller 13, record-aware agent 31. It missed two of six urgent cases. See [all outcomes](results/cases.csv) and [example packets](results/sample_outputs.json). These are scenario checks, not production accuracy. Use fictitious inputs only. Human urgency screening, independent case labeling and timed shadow review precede any operational use.
+[Try two prompts directly in ChatGPT](TRY_CHATGPT.md) · [Architecture and limits](DESIGN.md). Try **F01 → F02 → F03**: the same train-ticket complaint has two posted entries, one pending entry, or no records. Next try **F22**, where a home sale at dawn calls for escalation despite an applied payment. Edit the narrative to test unfamiliar wording. Use fictional inputs only.
+
+### Reproduce and evaluate
+
+```sh
+python -m unittest -v
+python evaluate.py                            # original action-choice benchmark
+python evaluate_drafts.py > review.csv         # labeled replays; no API calls
+python evaluate_drafts.py --live --cases F01 F02 F03 F22 > live-review.csv
+```
+
+The **31/36** result measures the original rules' next-action choices on authored cases, **not** model drafting accuracy. The [paired review sheet](results/draft_review.csv) distinguishes replays, withheld cases, and untested cases. For a prospective comparison, freeze new complaints first, randomize response order, and have independent reviewers score grounding, missed urgency, unsupported promises and time to edit. No blinded language-quality study or real-world time savings are claimed.

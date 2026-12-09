@@ -7,8 +7,8 @@ Relay studies two decisions a bank faces when a complaint arrives: **who should 
 | | Project 1 · Predictive AI | Project 2 · Agentic AI |
 |---|---|---|
 | Start here | [Complaint routing](project1/README.md) | [Relay Case Desk](project2/README.md) |
-| Decision | Recommend a specialist desk or hold the case for review. | Prepare the evidence, a next step and an editable acknowledgment. |
-| Try it | [Open the walkthrough source](demo/field-walkthrough.html) locally in a browser. | [Preview the reviewer screen](project2/assets/reviewer-screen.png) or run the app locally. |
+| Decision | Recommend a specialist desk or hold the case for review. | Compare a template with a ChatGPT or OpenAI acknowledgment grounded in the complaint, records and playbook. |
+| Try it | [Open the walkthrough source](demo/field-walkthrough.html) locally in a browser. | [Try two cases in ChatGPT](project2/TRY_CHATGPT.md) or run the app locally. |
 | Check the evidence | [July routing audit](experiments/policy/july_queues.csv) · [Model card](docs/model-card.md) | [Scenario results](project2/results/cases.csv) · [Design and limitations](project2/DESIGN.md) |
 
 **How they relate.** Project 1 evaluates routing against historical CFPB product labels. Project 2 starts from a complaint and fictional bank records; it runs independently of the classifier. Neither prototype transfers a live case or sends a customer reply.

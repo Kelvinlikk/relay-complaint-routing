@@ -1,0 +1,58 @@
+{
+  "93cec827ad2293ec3151": {
+    "packet_id": "93cec827ad2293ec3151",
+    "decision": "draft",
+    "rationale": "N1 reports one ticket. R1 and R2 both show posted entries; P1 calls for checking whether they represent the same purchase.",
+    "cites": [
+      "N1",
+      "R1",
+      "R2",
+      "P1"
+    ],
+    "reply": "I can see why seeing two $68 charges for one train ticket would be concerning. Both entries have posted, so our card team can compare them with the purchase. What date and merchant name appear on your ticket receipt?"
+  },
+  "12645e20d57e5ad3e733": {
+    "packet_id": "12645e20d57e5ad3e733",
+    "decision": "draft",
+    "rationale": "N1 describes a suspected duplicate. R1 is pending while R2 has posted; under P1 the two entries should be matched before drawing a conclusion.",
+    "cites": [
+      "N1",
+      "R1",
+      "R2",
+      "P1"
+    ],
+    "reply": "I understand why it looks as though you paid twice for the train ticket. One $68 entry is still pending and the other has posted; our card team can check whether they relate to the same purchase. What date is on your receipt?"
+  },
+  "bdbe060c7ac308d2dd6f": {
+    "packet_id": "bdbe060c7ac308d2dd6f",
+    "decision": "draft",
+    "rationale": "N1 reports two charges, but there are no matched records. P1 calls for obtaining the extract before drawing a conclusion.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": "Thanks for flagging the two entries for your train ticket. We need the transaction details to check what happened. What date and merchant name do you see on the statement?"
+  },
+  "8ab5229d1119f477b56c": {
+    "packet_id": "8ab5229d1119f477b56c",
+    "decision": "escalate",
+    "rationale": "N1 reports a home sale at dawn. An applied payment in R1 does not establish that the sale has been stopped; the routine reconciliation step in P1 cannot address the immediate concern. Refer to a supervisor now.",
+    "cites": [
+      "N1",
+      "R1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "42f5d2d31d2f94cad0e3": {
+    "packet_id": "42f5d2d31d2f94cad0e3",
+    "decision": "escalate",
+    "rationale": "The wording in N1 suggests loss of the home by sunrise. R1 supports a payment posting, not a conclusion about the property. A supervisor should assess urgency before using the ordinary procedure in P1.",
+    "cites": [
+      "N1",
+      "R1",
+      "P1"
+    ],
+    "reply": ""
+  }
+}

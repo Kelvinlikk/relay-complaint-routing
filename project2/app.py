@@ -1,40 +1,59 @@
-"""Local demo: only the case text is user-supplied. Record lookup uses bundled fixtures."""
-import html, json, os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+"""Local, synthetic-data-only demo. Real API calls require an explicit button press."""
+import html,json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
-from agent import ROOT, run
+from agent import ROOT,run
+from drafting import packet,prompt,validate,generate
 cases={c['id']:c for c in json.loads((ROOT/'fixtures.json').read_text())}
-e=lambda x:html.escape(str(x),quote=True)
+examples=json.loads((ROOT/'chatgpt_examples.json').read_text())
+def e(x):return html.escape(str(x),quote=True)
+def hidden(k,v):return f'<input type="hidden" name="{e(k)}" value="{e(v)}">'
+def post(fields,body):return '<form method="post">'+''.join(hidden(k,v) for k,v in fields.items())+body+'</form>'
+def render(cid,case_text,action='',answer=''):
+    c=dict(cases[cid],text=case_text);r=run(c);p=packet(c,r)
+    state={'id':cid,'text':case_text}
+    outcome=None;label='';notice=''
+    if p and action in ('api','paste','example'):
+        try:
+            if action=='api':outcome,label=generate(p);label='Live OpenAI API · '+label
+            elif action=='paste':outcome=validate(answer,p);label='Manually imported response · origin not verified by app'
+            else:
+                if p['packet_id'] not in examples:raise ValueError('No recorded example for this version of the case.')
+                outcome=validate(json.dumps(examples[p['packet_id']]),p);label='Recorded ChatGPT example · not a live model call'
+        except ValueError as exc:notice=str(exc)
+    intake='<label>Fictional case<select name="id">'+''.join(f'<option value="{i}" '+('selected' if i==cid else '')+'>'+e(i+' · '+v['text'][:58])+'</option>' for i,v in cases.items())+'</select></label><button>Load case</button>'
+    change='<label>Full complaint<textarea name="text" rows="4" maxlength="2500">'+e(case_text)+'</textarea></label><button>Update case</button>'
+    refs=''.join('<li><b>'+e(i)+'</b> · '+e(k)+': '+e(v)+'</li>' for i,k,v in r['sources'])
+    controls=''
+    if p:
+        if p['packet_id'] in examples:controls+=post(dict(state,action='example'),'<button>View recorded ChatGPT example</button>')
+        controls+=post(dict(state,action='api'),'<button>Generate with OpenAI API</button><small>Sends this fictional complaint, matched evidence and playbook to OpenAI.</small>')
+        controls+='<details><summary>Use my ChatGPT account instead (no API key)</summary><p>Copy this prompt into a new ChatGPT chat, then paste its JSON response below.</p><textarea readonly rows="6" aria-label="Prompt for ChatGPT">'+e(prompt(p))+'</textarea>'+post(dict(state,action='paste'),'<textarea name="answer" required rows="4" aria-label="ChatGPT response" placeholder="Paste model JSON"></textarea><button>Import response</button>')+'</details>'
+    else:controls='<p>Withheld before model access: priority or mismatched record ownership. Refer to a supervisor.</p>'
+    result='<p>No model output for this view.</p>' if p else ''
+    if outcome:
+        result='<p class="status">'+e(label)+'</p><p><b>'+e(outcome['decision'].capitalize())+'</b> · '+e(outcome['rationale'])+'</p><p>Reviewer sources: '+e(', '.join(outcome['cites']))+'</p>'
+        result+=('<label>Reviewer-editable customer acknowledgment<textarea rows="5">'+e(outcome['reply'])+'</textarea></label><small>Copy any edits before changing the case.</small>' if outcome['reply'] else '<p><b>Draft withheld. Human review required.</b></p>')
+    template=(r['reply_draft'] if p and r['reply_draft'] else 'Withheld for human review.')
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay Case Desk</title><style>
+*{{box-sizing:border-box}}body{{margin:0;background:#edf3f1;color:#1b3231;font:16px/1.5 system-ui,sans-serif}}header{{background:#103f3b;color:white;padding:20px max(5vw,20px)}}header h1{{margin:0}}main{{margin:auto;max-width:1200px;padding:20px}}.grid{{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}}section{{background:white;padding:22px;border:1px solid #cbdbd5;border-radius:7px}}h2{{margin-top:0}}h3{{margin-bottom:4px}}button{{background:#14594f;color:white;padding:9px 14px;border:0;border-radius:4px;cursor:pointer}}textarea,select{{width:100%;padding:8px;margin:4px 0 8px;font:inherit}}form,details{{margin:10px 0}}small{{display:block;color:#45605b}}.status{{font-weight:650;color:#086452}}.alert{{color:#974128}}summary{{cursor:pointer}}@media(max-width:750px){{.grid{{grid-template-columns:1fr}}}}</style>
+<header>MIT Sloan · 15.071 · Project 2<h1>Relay Case Desk</h1></header><main><p>Fictional training cases only. Compare a fixed acknowledgment with a model draft. A reviewer checks every output; nothing is sent to a customer.</p><div class="grid"><section><h2>Case and evidence</h2>{post({},intake)}{post({'id':cid},change)}<h3>Suggested investigation</h3>{e(r['title'])}<ul>{refs}</ul></section><section><h2>Reviewer comparison</h2><h3>1 · Template baseline</h3><p>{e(template)}</p><hr><h3>2 · Language model</h3>{controls}<p role="alert" class="alert">{e(notice)}</p>{result}</section></div></main></html>"""
 class H(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
-    def do_GET(self): self.page('F01',None,None)
+    def page(self,**kw):
+        try:s=render(**kw).encode()
+        except ValueError:return self.send_error(400,'Invalid fictional input.')
+        self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(s)));self.end_headers();self.wfile.write(s)
+    def do_GET(self):self.page(cid='F01',case_text=cases['F01']['text'])
     def do_POST(self):
         if self.headers.get('Origin') not in (None,'http://127.0.0.1:8765','http://localhost:8765'):return self.send_error(403)
-        size=int(self.headers.get('Content-Length','0'))
-        if not 0<size<=12000:return self.send_error(413)
-        d=parse_qs(self.rfile.read(size).decode());cid=d.get('id',['F01'])[0]
+        try:n=int(self.headers.get('Content-Length',0))
+        except ValueError:return self.send_error(400)
+        if not 0<n<=64000:return self.send_error(413)
+        try:data={k:v[0] for k,v in parse_qs(self.rfile.read(n).decode(),keep_blank_values=True).items()}
+        except UnicodeError:return self.send_error(400)
+        cid=data.get('id','')
         if cid not in cases:return self.send_error(400)
-        self.page(cid,d.get('text',[''])[0] if 'newtext' in d else None, d.get('disposition',[None])[0])
-    def page(self,cid,custom,disp):
-        c=dict(cases[cid]); c['text']=c['text'] if custom is None else custom
-        try: r=run(c, model=os.getenv('RELAY_MODEL'))
-        except ValueError:return self.send_error(400,'Use a nonempty fictional narrative of up to 2,500 characters.')
-        def opts():
-            return ''.join(f'<option value="{i}" '+('selected' if i==cid else '')+'>'+e(i+' · '+v['text'][:55])+'</option>' for i,v in cases.items())
-        refs=''.join('<li><b>'+e(s[0])+'</b> &nbsp;'+e(s[1])+': '+e(s[2])+'</li>' for s in r['sources'])
-        qs=r['analyst_question']
-        question='' if qs is None else '<p><b>Unverified analyst question:</b> '+e(qs['text'])+' '+e(qs['cites'])+'</p>'
-        reply=('<label>Edit draft locally<textarea aria-label="Acknowledgment draft" rows="4">'+e(r['reply_draft'])+'</textarea></label><small>Copy your edit before changing cases. Edits are not saved or sent.</small>' if r['reply_draft'] else '<p>Withheld. Supervisor review is required.</p>')
-        body=f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>Relay Case Desk</title><style>
-        *{{box-sizing:border-box}}body{{margin:0;background:#f0f4f1;color:#152a2b;font:16px/1.5 system-ui,sans-serif}}header{{background:#103f3b;color:white;padding:22px 6vw}}header small{{color:#bbe5d8}}main{{margin:28px auto;max-width:1120px;padding:0 24px}}h1{{margin:0;font-size:34px}}h2{{margin:2px 0 8px}}h3{{margin:16px 0 4px}}.cols{{display:grid;grid-template-columns:minmax(300px,0.85fr) minmax(350px,1.3fr);gap:18px}}section{{background:white;border:1px solid #cbd8d4;padding:22px}}select,textarea{{width:100%;padding:10px;margin:5px 0 12px}}button{{background:#14594f;color:white;border:0;padding:9px 14px;border-radius:4px}}li{{margin:.5em 0}}small{{color:#506763}}.tag{{color:#8a4918;font-weight:bold}}.out{{white-space:pre-wrap}} @media(max-width:760px){{.cols{{grid-template-columns:1fr}}}}
-        </style><header><small>15.071 &nbsp;/&nbsp; FINANCIAL COMPLAINT OPERATIONS</small><h1>Relay Case Desk</h1></header><main><div class="cols"><section><h2>Case intake</h2><small>Synthetic records only. Select another case to replace its linked evidence.</small>
-        <form method=post><label>Example<select name=id>{opts()}</select></label><button>Load case and run</button></form><hr>
-        <form method=post><input type=hidden name=id value="{cid}"><input type=hidden name=newtext value=1><label>Complaint narrative<textarea name=text rows=4 maxlength=2500>{e(c['text'])}</textarea></label><button>Run with current records</button></form>
-        <h3>Execution trace</h3><ol>{''.join('<li>'+e(i)+'</li>' for i in r['trace'])}</ol></section>
-        <section><small>{e(cid)} &nbsp; / &nbsp; {e(r['desk'])}</small><h2>{e(r['title'])}</h2><span class=tag>Reviewer decision required</span>
-        <p>{e(r["summary"])}</p><small>Urgency: {e(r["priority_signal"])}</small><h3>Evidence and policy</h3><ul>{refs}</ul>{question}<details><summary>View generated handoff</summary><p class=out>{e(r['note'])}</p></details><h3>Customer acknowledgment draft</h3>{reply}<h3>Reviewer disposition</h3>
-        <form method=post><input type=hidden name=id value="{cid}"><input type=hidden name=newtext value=1><input type=hidden name=text value="{e(c['text'])}"><select name=disposition><option>Accept draft</option><option>Request more evidence</option><option>Escalate to supervisor</option></select><button>Preview disposition</button></form>
-        <p>{('Local preview: '+e(disp)+'. ') if disp in ('Accept draft','Request more evidence','Escalate to supervisor') else ''}<small>No account action, message or persistent case update.</small></p></section></div></main></html>'''
-        b=body.encode();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
+        self.page(cid=cid,case_text=data.get('text',cases[cid]['text']),action=data.get('action',''),answer=data.get('answer',''))
 if __name__=='__main__':
-    print('Open http://127.0.0.1:8765');HTTPServer(('127.0.0.1',8765),H).serve_forever()
+    print('Open http://127.0.0.1:8765',flush=True);ThreadingHTTPServer(('127.0.0.1',8765),H).serve_forever()
