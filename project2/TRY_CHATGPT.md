@@ -1,6 +1,6 @@
 # Try Relay with your ChatGPT account
 
-No installation or API key needed for this walkthrough. Start a new [ChatGPT chat](https://chatgpt.com/), copy one full prompt below, and compare your response with the fixed template. You can edit the customer statement in the chat to try new wording. For packet validation and editing replies, run the [reviewer app](README.md).
+No installation or API key needed for this walkthrough. Start a new [ChatGPT chat](https://chatgpt.com/), copy one full prompt below, and compare your response with the fixed template. To try new wording, change the complaint in the [reviewer app](README.md) first, then copy its newly generated prompt. Editing only the chat leaves Relay displaying the original complaint.
 
 The responses below were prepared in ChatGPT during development and curated for illustration. They are not live API outputs or independent evaluation results.
 
