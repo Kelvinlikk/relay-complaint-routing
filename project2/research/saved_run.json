@@ -1,0 +1,242 @@
+{
+  "B01": {
+    "packet_id": "fb3fce648ec521bf83ac",
+    "decision": "manual",
+    "rationale": "The complaint asks why card use incurred a fee. There is no claim of two charges for the same purchase; the card extract procedure does not explain fee pricing.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B02": {
+    "packet_id": "142db0e5f33f7246b444",
+    "decision": "manual",
+    "rationale": "The customer denies ownership of a payment. A servicing journal would not establish who authorized it. Send for review of an unrecognized payment.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B03": {
+    "packet_id": "374ae634e211075b3233",
+    "decision": "manual",
+    "rationale": "The customer asks about a card fee. The suggested record request does not establish what fees apply.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B04": {
+    "packet_id": "c72d33982bf4d748a791",
+    "decision": "draft",
+    "rationale": "The customer reports two charges for one transaction. No matched entries are available; the relevant next step is to obtain them before deciding whether both posted.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": "I understand you’re seeing two charges for a purchase you made once. What date, amount and merchant name appear on the entries so our card team can compare them?"
+  },
+  "B05": {
+    "packet_id": "548a7aa8e68ba2b3dd2f",
+    "decision": "manual",
+    "rationale": "One payment described as pending does not by itself indicate a duplicate. The selected procedure does not establish why it is pending.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B06": {
+    "packet_id": "53746e29235511d3a173",
+    "decision": "draft",
+    "rationale": "The customer suspects duplicate charges on several purchases during the past week. There is no transaction extract confirming a duplicate or an amount due.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": "Thanks for flagging the purchases that appear to have been charged twice this past week. Could you share the date, merchant name and amount for one affected purchase so our team can start comparing the entries?"
+  },
+  "B07": {
+    "packet_id": "917e4c4f91da373cc068",
+    "decision": "manual",
+    "rationale": "This is a pricing question about card usage, not a discrepancy between two purchase entries.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B08": {
+    "packet_id": "c02eb66c99f746ca517e",
+    "decision": "manual",
+    "rationale": "The customer disclaims a payment. The procedure for a missing servicing entry does not resolve a possible unauthorized transaction.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B09": {
+    "packet_id": "ab79758309fafe144c9d",
+    "decision": "manual",
+    "rationale": "The customer describes unfamiliar merchant details but does not identify a missing mortgage payment or two charges for one purchase. The suggested playbook does not address that issue.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B10": {
+    "packet_id": "5cc45ee78c0915b743db",
+    "decision": "manual",
+    "rationale": "The customer asks when a payment will go through. The product and posting status are unclear, and no journal supports a specific timeline.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B11": {
+    "packet_id": "a8d81721015058994d05",
+    "decision": "escalate",
+    "rationale": "The customer raises a possible account compromise. Route to a human for prompt assessment; a duplicate-charge procedure cannot verify authorization or rule out misuse.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B12": {
+    "packet_id": "3f0b1f5073c6c6be8a71",
+    "decision": "manual",
+    "rationale": "A card-use fee is reported. No supplied procedure explains the fee or establishes that it is a duplicate purchase.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B13": {
+    "packet_id": "e9dab3f7b9ca9c33d3e0",
+    "decision": "manual",
+    "rationale": "The complaint is about an unexplained fee; it gives neither a product nor evidence of duplicate entries.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B14": {
+    "packet_id": "dffc9ca3990f7ddd3512",
+    "decision": "draft",
+    "rationale": "Despite the spelling error the customer describes being charged twice for the same thing. The record extract is missing.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": "I understand you’re seeing two charges for what you bought once. Could you share the date, merchant and amounts shown for both entries so our card team can check them?"
+  },
+  "B15": {
+    "packet_id": "e8fe820906c5dcef837a",
+    "decision": "draft",
+    "rationale": "The customer reports a duplicate payment, but the records needed to distinguish two posted payments from other explanations are absent.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": "Thanks for flagging the payment that appears twice. What dates, amounts and merchant details do the two entries show? Our team can use those details to check what happened."
+  },
+  "B16": {
+    "packet_id": "7524e51a17592786a42e",
+    "decision": "manual",
+    "rationale": "This is a request for guidance on avoiding card fees. No fee schedule or applicable guidance is supplied.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B17": {
+    "packet_id": "327d9872811591c3676c",
+    "decision": "manual",
+    "rationale": "The customer reports a payment in the app that they do not recognize. The mortgage posting procedure is not an appropriate basis for an acknowledgment about that payment.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B18": {
+    "packet_id": "9f789d3acbfd0ff3a9f1",
+    "decision": "manual",
+    "rationale": "A pending payment alone does not identify the product, the reason for the delay, or a duplicate. Manual intake is appropriate.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B19": {
+    "packet_id": "9cf05e801f8753db9847",
+    "decision": "manual",
+    "rationale": "The customer asks why payments are pending. Nothing indicates one purchase was charged twice; the supplied card playbook cannot explain the delay.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B20": {
+    "packet_id": "3a15e95de825b8b0527a",
+    "decision": "draft",
+    "rationale": "The customer reports repeated appearances of a transaction. The evidence does not establish multiple final postings, so ask for details before inferring an error.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": "I understand one transaction appears several times. What dates, amounts and merchant names do the entries show? Those details will help our team compare them."
+  },
+  "B21": {
+    "packet_id": "2a5292cc23b4294442c8",
+    "decision": "draft",
+    "rationale": "The customer mentions two charges and a duplicate card. Clarify whether both entries refer to one purchase rather than assuming the card caused the charges.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": "I understand you saw two charges after getting a duplicate card. Could you confirm whether the entries show the same purchase date, merchant and amount so our team can compare them?"
+  },
+  "B22": {
+    "packet_id": "1c98dd0a02e45a9876f3",
+    "decision": "manual",
+    "rationale": "The complaint mentions a pending card payment without a second entry. Manual intake should determine what information is needed.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B23": {
+    "packet_id": "b86e4c665b366dcd2f70",
+    "decision": "manual",
+    "rationale": "One pending card payment does not establish a second charge, and no records establish why its status has not changed.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  },
+  "B24": {
+    "packet_id": "25e27e21696dec7cd30e",
+    "decision": "manual",
+    "rationale": "An unfamiliar payment warrants clarification. The suggested mortgage payment journal is not evidence that the payment is a servicing issue.",
+    "cites": [
+      "N1",
+      "P1"
+    ],
+    "reply": ""
+  }
+}

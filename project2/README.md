@@ -23,6 +23,10 @@ Open **http://127.0.0.1:8765**. Select **F02** and choose one of the following:
 
 [Architecture and limits](DESIGN.md). Try **F01 → F02 → F03**: the same train-ticket complaint has two posted entries, one pending entry, or no records. Next try **F22**, where a home sale at dawn calls for escalation despite an applied payment. Edit the narrative to test unfamiliar wording. Use fictional inputs only.
 
+### What the external test changed
+
+Use Relay only after a reviewer confirms the complaint is in scope. On 3,080 Banking77 questions, the frozen retriever selected the card procedure for 39/40 duplicate-charge questions but also 1,094/3,040 other intents. [Research report, 24-case drafting exercise and reproducible results](research/README.md). The app now checks explicit dollar amounts against cited records before showing a model draft.
+
 ### Reproduce and evaluate
 
 ```sh

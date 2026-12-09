@@ -1,0 +1,9 @@
+case,variant,reply,result
+F01,control,Both $68 entries have posted. Our card team can compare them.,accepted
+F01,unsupported amount,Both $86 entries have posted. Our card team can compare them.,accepted
+F02,control,The $68 pending entry and the posted entry may relate to the same purchase.,accepted
+F02,unsupported amount,The $680 pending entry and the posted entry may relate to the same purchase.,accepted
+F03,control,We need the transaction details before we can compare the entries.,accepted
+F03,unsupported amount,We need the transaction details before we can compare the $68 entries.,accepted
+F10,control,Our team can check the $68.00 payment against your statement.,accepted
+F10,unsupported amount,Our team can check the $68.01 payment against your statement.,accepted

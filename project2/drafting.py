@@ -1,4 +1,5 @@
 """Grounded drafting for fictional cases. No provider call until explicitly requested."""
+from decimal import Decimal
 import hashlib
 import json
 import os
@@ -38,6 +39,20 @@ def packet(case, baseline):
 def prompt(p):
     return SYSTEM+'\n\nEVIDENCE:\n'+json.dumps(p,ensure_ascii=False,indent=2)
 
+# Deliberately conservative: only explicit USD amounts backed by cited matched
+# records. Customer-reported amounts are possible, but must be reviewed manually.
+_USD=re.compile(r'\$\s*(\d[\d,]*(?:\.\d+)?)')
+def usd_values(text):
+    return {Decimal(x.replace(',', '')) for x in _USD.findall(text)}
+def check_record_amounts(reply, evidence, cites):
+    mentioned=usd_values(reply)
+    supported=set()
+    for ident,kind,body in evidence:
+        if ident in cites and kind=='Matched record':
+            supported.update(usd_values(body))
+    if mentioned-supported:
+        raise ValueError('Dollar amount not supported by a cited matched record. Verify the amount or omit it.')
+
 def validate(text,p):
     if not isinstance(text,str) or len(text)>12000:raise ValueError('Response is missing or too long.')
     text=re.sub(r'^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$','',text.strip(),flags=re.I)
@@ -52,6 +67,7 @@ def validate(text,p):
         raise ValueError('A reviewer rationale and a text reply field are required.')
     reply=d['reply'].strip()
     if decision=='draft':
+        check_record_amounts(reply,p['evidence'],cites)
         if p['provisional_action']=='MANUAL' or not 15<=len(reply)<=1200 or 'P1' not in cites or (valid-{'P1','N1'} and not (set(cites)&(valid-{'N1','P1'}))):
             raise ValueError('Draft lacks required scope or evidence.')
         if re.search(r'\b(?:guarantee(?:d)?|we (?:will|have|already) (?:refund|reimburse|credit|reverse)|your refund (?:is|has)|[NRP]\d+)\b',reply,re.I):
